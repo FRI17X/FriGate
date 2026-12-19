@@ -1,5 +1,10 @@
 # 版本记录
 
+## v1.1.1
+
+- English and Chinese deployment guides, plus a prebuilt Linux amd64 Docker image. No changes to application behavior.
+- 新增双语说明和预构建的 Docker 镜像。已有部署无需更新程序。
+
 ## v1.1.0
 
 - 新增和换网生成的安全组规则使用随机备注，移除成员昵称。保留对旧规则的匹配与回收。

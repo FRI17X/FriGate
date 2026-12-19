@@ -1,3 +1,15 @@
+# Security and privacy
+
+[简体中文](#安全与隐私)
+
+Report issues privately to **fri17.me@gmail.com** with the affected version and a redacted description. Never post credentials, invitation codes, IP addresses, cloud identifiers, state files or raw logs in public issues.
+
+- A browser keeps its own private key. Revoke the pass if a device is lost.
+- Protect data/frigate.json and its backups. It stores password and invitation digests, browser public keys, grants, source addresses and audit events. Keep the installation key separate from state and backups.
+- Live rules send source addresses and port ranges to Alibaba Cloud. New rule descriptions use random identifiers. Older rules may retain nicknames.
+- Optional IP lookup contacts api64.ipify.org. Local live grants query api.ipify.org from the server. HTTPS team deployments use the visitor address supplied by the trusted local proxy. The website simulation uses example addresses only.
+- Initialize on loopback, restrict administrator access and grant minimal RAM permissions. Do not expose port 17817 directly. Shared public IPs can admit other devices. Authenticate at the destination service and monitor cloud cleanup.
+
 # 安全与隐私
 
 ## 报告问题

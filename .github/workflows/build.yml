@@ -56,4 +56,4 @@ jobs:
         run: |
           cd release
           sha256sum --check SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "FriGate $GITHUB_REF_NAME" --notes "请先阅读 QUICKSTART.md，使用 SHA256SUMS 校验下载。默认本机模拟运行。" ./*
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "FriGate $GITHUB_REF_NAME" --notes "Download the archive for your OS and verify it against SHA256SUMS. Docker is optional. The docker-amd64 archive is a prebuilt Linux image for docker load. [English guide](https://github.com/FRI17X/FriGate/blob/$GITHUB_REF_NAME/QUICKSTART.md) · [中文指南](https://github.com/FRI17X/FriGate/blob/$GITHUB_REF_NAME/QUICKSTART.zh-CN.md)" ./*
