@@ -11,12 +11,12 @@ header,footer{padding:24px 0;border-bottom:1px solid var(--line)}
 nav{gap:32px;font-size:14px}
 nav a{color:#dce7f3}
 section{padding:78px 0;border-bottom:1px solid var(--line)}
-.hero,#start{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:7%}
+.hero,.install{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:7%}
 .hero{min-height:min(78vh,810px)}
 small,b,footer,.label,text,code,pre{font:13px/1.6 Consolas,monospace;letter-spacing:.04em}
-small,b,.brand span,h1 span{color:var(--mint)}
+small,b,.brand span,h1 em{color:var(--mint)}
 i{display:inline-block;width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 12px var(--mint);margin-right:6px}
-h1{font-size:clamp(42px,5.4vw,78px);line-height:1.21;letter-spacing:-.055em;margin:24px 0}
+h1{font-size:clamp(42px,6.15vw,86px);line-height:1.05;letter-spacing:-.055em;margin:24px 0}
 h2{font-size:clamp(26px,3vw,42px);line-height:1.35;letter-spacing:-.04em;margin:12px 0 26px}
 h3{font-size:21px;margin:14px 0}
 p{color:#adbed1;margin:0 0 24px}
@@ -56,11 +56,47 @@ nav{gap:16px;font-size:13px}
 nav a:first-child{display:none}
 .brand{font-size:23px}
 section{padding:44px 0}
-.hero,#start,.steps{grid-template-columns:1fr;gap:32px}
-h1{font-size:clamp(38px,10vw,60px);margin:16px 0}
+.hero,.install,.steps{grid-template-columns:1fr;gap:32px}
+h1{font-size:clamp(40px,12vw,67px);margin:16px 0}
 .intro p{font-size:16px}
 .actions{margin-top:22px;gap:18px;font-size:14px}
 .demo{padding:16px}
 footer{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.flow{animation:none}:root{scroll-behavior:auto}}
+
+
+[hidden]{display:none!important}
+h1 em{font-style:normal}
+:lang(zh-CN) h1{line-height:1.2}
+.brand,button,select{touch-action:manipulation}
+#lang,.modes button,select{border:1px solid #35505d;border-radius:7px;padding:7px 15px;background:#101c2a}
+#lang{font-weight:bold;min-width:68px}
+.meta{color:#98adbe;font:13px/1.6 Consolas,monospace;margin-top:22px}
+.modes{display:flex;gap:8px;margin:30px 0 24px}
+.modes button{color:#bdc9d7;font-size:15px;min-width:96px}
+.modes button[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#14332f}
+.install{grid-template-columns:minmax(0,4fr) minmax(0,5fr)}
+.install .actions{margin-top:20px}
+#platform{color:#bdc9d7;font-size:14px}
+select{color:white;max-width:100%;font:inherit;margin-left:10px}
+.console p{border-top:1px solid var(--line);margin:16px 0 0;padding-top:16px;font-size:14px}
+pre{letter-spacing:0}
+aside{display:grid;grid-template-columns:2fr 3fr;gap:5%;padding:62px 0}
+aside p{margin-bottom:14px}
+@media(max-width:800px){
+.install,aside{grid-template-columns:1fr;gap:22px}
+aside h2{margin-bottom:0}
+.modes button{flex:1;min-width:0;padding:9px 4px}
+#lang{padding:8px 10px}
+.meta{font-size:12px}
+}
+@media(max-width:500px){
+nav a:nth-child(2){display:none}
+nav{gap:10px}
+.brand{font-size:21px}
+.brand img{width:28px;margin-right:5px}
+.primary{padding:12px 16px}
+#platform{display:grid;gap:5px}
+select{width:100%;margin:0}
+}
