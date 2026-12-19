@@ -1,0 +1,56 @@
+.preview-link {
+  font-size: 13px;
+  gap: 5px;
+  color: #40689a;
+  padding: 6px 8px;
+  margin-left: 5px;
+}
+.cloud-panel .cloud-title,
+.cloud-panel .cidr {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.cloud-title svg {
+  color: #ed6226;
+}
+.cloud-panel .cloud-mode {
+  padding: 9px 13px;
+  background: #edf3fc;
+  border-radius: 8px;
+  color: #365b91;
+  font-size: 13px;
+}
+.cloud-panel .plan {
+  background: #edf9f3;
+  border: 1px solid #c8eddf;
+  color: #11654f;
+  margin: 18px 0;
+  padding: 17px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.cloud-panel .plan.attention {
+  color: #885820;
+  border-color: #f2dfb8;
+  background: #fff8eb;
+}
+.cloud-panel .plan strong {
+  font-size: 16px;
+}
+.cloud-panel .cidr {
+  font-family: ui-monospace, monospace;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+}
+.cloud-panel small {
+  display: block;
+  color: #617089;
+  line-height: 1.65;
+  margin-top: 16px;
+}
+.cloud-panel label {
+  display: block;
+}

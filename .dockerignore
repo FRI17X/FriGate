@@ -1,0 +1,15 @@
+.git
+data
+*.log
+web/dist
+web/node_modules
+frigate
+.env*
+**/*.key
+**/*.pem
+**/*.db*
+**/*.sqlite*
+**/*.bak
+**/*.zip
+release
+site

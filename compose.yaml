@@ -1,0 +1,9 @@
+services:
+  frigate:
+    build: .
+    ports:
+      - "127.0.0.1:17817:17817"
+    volumes:
+      - demo:/app/data
+volumes:
+  demo:

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="FriGate 是可自行部署的阿里云安全组 IP 白名单工具。浏览器绑定通行证，换网自助更新 IP，到期自动回收临时规则。">
+<title>FriGate — 阿里云安全组自助 IP 白名单</title>
+<link rel="icon" href="gate.svg">
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="./"><img src="gate.svg" alt="">Fri<span>Gate</span></a><nav><a href="#how">工作原理</a><a href="#start">部署</a><a href="https://github.com/FRI17X/FriGate">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div class="intro"><small><i></i> ALIBABA CLOUD　 /　 ECS</small>
+<h1>换个网络，<br><span>自己更新 IP。</span></h1>
+<p>管理员预设端口和时长。成员用浏览器绑定通行证，就能自行更新阿里云安全组白名单。到期后，FriGate 自动回收临时规则。</p>
+<div class="actions"><a class="primary" href="#start">开始部署　↓</a><a href="https://github.com/FRI17X/FriGate">查看源码 ↗</a></div>
+</div>
+<div class="demo">
+<div class="label"><span>交互演示</span><b>SIMULATION</b></div>
+<svg class="gate" viewBox="0 0 480 268" aria-hidden="true">
+<defs>
+<pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="skewY(-23)"><path d="M0 18V0H18" stroke="#5282a1" opacity=".27" fill="none"/></pattern>
+<linearGradient id="edge" x2=".9" y2="1"><stop stop-color="#cefffb"/><stop offset=".45" stop-color="#32ffda"/><stop offset="1" stop-color="#197eab"/></linearGradient>
+<g id="arch" fill="none"><path d="M-73 80V-51L0-94L73-51V80M-63 75V-44L0-81L63-44V75" stroke-width="3"/><path d="M-52 71V-39L0-69L52-39V71" stroke-dasharray="2 5"/></g>
+</defs>
+<path fill="url(#mesh)" d="M0 188L250 43L480 180V268H0Z"/>
+<g transform="translate(240 132)">
+<path d="M-210 71H-128L-90 43H94L144 10H215" fill="none" stroke="currentColor" opacity=".35" stroke-width="6"/>
+<path class="flow" d="M-210 71H-128L-90 43H94L144 10H215" fill="none" stroke="currentColor" stroke-dasharray="6 16" stroke-width="3"/>
+<use href="#arch" transform="translate(34 -15)" stroke="#8661ff" opacity=".48"/>
+<use href="#arch" transform="translate(17 -7)" stroke="#947bff"/>
+<use href="#arch" stroke="url(#edge)" class="glow"/>
+<path d="M-85 79H-60M60 79H85" stroke="currentColor" stroke-width="6"/>
+<g class="glow" stroke="currentColor" fill="#07181c" stroke-width="3"><path d="M0 -38L31 -24V-1Q30 21 0 34Q-30 21 -31 -1V-24Z"/><path id="symbol" fill="none" d="M-13 -3L-4 6L14 -12"/></g>
+</g>
+<text x="28" y="231">CLIENT</text><text x="401" y="123">ECS</text>
+</svg>
+<div class="details" aria-live="polite"><div><small id="network">办公室 · 示例 IP</small><strong id="ip">192.0.2.17</strong></div><div><small>TCP / 8080</small><strong id="expiry">18:00 到期</strong></div></div>
+<button id="step">模拟切换到家庭网络　→</button>
+<p id="message">10:00 已授权 8 小时。演示不读取你的 IP，也不连接云账号。</p>
+</div></section>
+<section id="how"><small>01　/　HOW IT WORKS</small><h2>一张通行证，三步完成授权</h2>
+<div class="steps">
+<article><b>01 / ISSUE</b><h3>管理员划定范围</h3><p>选择目标资源、TCP 端口和有效时长，私发一次性邀请码。邀请码 24 小时内有效。</p></article>
+<article><b>02 / BIND</b><h3>成员绑定浏览器</h3><p>私钥留在浏览器，通行证可用 90 天。成员无需阿里云账号，也不用安装客户端。</p></article>
+<article><b>03 / EXPIRE</b><h3>换网不延长授权</h3><p>更新时先回收旧规则，再放行新 IP。到期或撤销时清理本次添加的规则，保留原有规则。</p></article>
+</div></section>
+<section id="start"><div><small>02　/　QUICK START</small><h2>先在本机试一遍</h2><p>安装 Docker 和 Git 后，在终端运行右侧命令。打开 <code>127.0.0.1:17817/admin</code> 初始化管理员。保持模拟模式即可体验完整流程。</p><a href="https://github.com/FRI17X/FriGate/blob/main/QUICKSTART.md">查看二进制安装与 HTTPS 部署指南 ↗</a></div>
+<div class="console"><div class="label">TERMINAL<button id="copy">复制命令</button></div><pre id="commands">git clone https://github.com/FRI17X/FriGate.git
+cd FriGate
+docker compose up --build</pre></div></section>
+<aside><strong>部署前须知</strong><p>FriGate 只管理安全组规则，业务连接直达目标服务。共享公网出口的设备可能共用放行权限，目标服务仍需独立认证。请保持服务在线并保留回收所需的云权限，定期核对云端残留规则。</p></aside>
+</main>
+<footer><a href="https://fri17.me">← FRI17.ME</a><a href="mailto:fri17.me@gmail.com">fri17.me@gmail.com</a><span>MIT · FRI17X</span></footer>
+</body></html>
