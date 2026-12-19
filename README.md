@@ -2,7 +2,7 @@
 
 **阿里云安全组自助 IP 白名单。** 换了网络，也能自己更新阿里云安全组的 IP 白名单，不用再把新 IP 发给管理员。
 
-[下载发行包](https://github.com/FRI17X/FriGate/releases/latest) · [部署与使用指南](QUICKSTART.md)
+[体验换网演示](https://frigate.fri17.me/) · [下载发行包](https://github.com/FRI17X/FriGate/releases/latest) · [部署与使用指南](QUICKSTART.md)
 
 [隐私与安全边界](SECURITY.md) · [MIT 许可](LICENSE) · [版本变化](CHANGELOG.md)
 
